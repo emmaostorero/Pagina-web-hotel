@@ -1,0 +1,950 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EcoHotel Costa de la Luz | Turismo Sostenible en Cádiz</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts: Playfair Display & Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Chart.js para gráficas dinámicas -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        sage: {
+                            dark: '#2D4739',
+                            medium: '#4A6B58',
+                            light: '#E8EFEA',
+                        },
+                        sand: {
+                            light: '#F9F7F2',
+                            DEFAULT: '#EFECE4',
+                            dark: '#DDD7C8'
+                        },
+                        terracotta: {
+                            DEFAULT: '#C87D55',
+                            dark: '#A8623E'
+                        },
+                        charcoal: '#1F2421'
+                    },
+                    fontFamily: {
+                        serif: ['"Playfair Display"', 'serif'],
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #F9F7F2;
+            color: #1F2421;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            scroll-behavior: smooth;
+        }
+        h1, h2, h3, .font-serif {
+            font-family: 'Playfair Display', serif;
+        }
+        .page-section {
+            display: none;
+            animation: fadeIn 0.4s ease-out;
+        }
+        .page-section.active {
+            display: block;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .nav-link.active {
+            color: #2D4739;
+            font-weight: 700;
+            position: relative;
+        }
+        .nav-link.active::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background-color: #C87D55;
+            border-radius: 2px;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between">
+
+    <!-- BARRA DE NAVEGACIÓN FIJA -->
+    <header class="sticky top-0 z-40 bg-sand-light/95 backdrop-blur-md border-b border-sand-dark/60 transition-all">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- Logo -->
+                <button onclick="navigateTo('inicio')" class="flex items-center space-x-2.5 text-left group focus:outline-none">
+                    <div class="w-10 h-10 rounded-full bg-sage-dark flex items-center justify-center text-sand-light group-hover:bg-terracotta transition-colors">
+                        <i data-lucide="leaf" class="w-5 h-5"></i>
+                    </div>
+                    <div>
+                        <span class="font-serif text-xl font-bold tracking-tight text-sage-dark block leading-none">Costa de la Luz</span>
+                        <span class="text-[11px] uppercase tracking-widest text-terracotta font-semibold">EcoHotel & Spa</span>
+                    </div>
+                </button>
+
+                <!-- Menú Desktop -->
+                <nav class="hidden md:flex items-center space-x-8">
+                    <button onclick="navigateTo('inicio')" id="nav-inicio" class="nav-link active text-sm font-medium text-charcoal/80 hover:text-sage-dark transition-colors py-1">
+                        Inicio <span class="text-[10px] text-charcoal/40 font-normal block">index.html</span>
+                    </button>
+                    <button onclick="navigateTo('instalaciones')" id="nav-instalaciones" class="nav-link text-sm font-medium text-charcoal/80 hover:text-sage-dark transition-colors py-1">
+                        Instalaciones y Vídeo <span class="text-[10px] text-charcoal/40 font-normal block">instalaciones.html</span>
+                    </button>
+                    <button onclick="navigateTo('sostenibilidad')" id="nav-sostenibilidad" class="nav-link text-sm font-medium text-charcoal/80 hover:text-sage-dark transition-colors py-1">
+                        Sostenibilidad <span class="text-[10px] text-charcoal/40 font-normal block">sostenibilidad.html</span>
+                    </button>
+                    <button onclick="navigateTo('contacto')" id="nav-contacto" class="nav-link text-sm font-medium text-charcoal/80 hover:text-sage-dark transition-colors py-1">
+                        Contacto <span class="text-[10px] text-charcoal/40 font-normal block">contacto.html</span>
+                    </button>
+                </nav>
+
+                <!-- CTA Desktop -->
+                <div class="hidden md:block">
+                    <button onclick="navigateTo('contacto')" class="bg-sage-dark hover:bg-sage-medium text-sand-light text-sm font-medium px-5 py-2.5 rounded-full transition-all shadow-sm hover:shadow">
+                        Reservar Estancia
+                    </button>
+                </div>
+
+                <!-- Botón Menú Móvil -->
+                <div class="md:hidden">
+                    <button onclick="toggleMobileMenu()" class="p-2 rounded-lg text-sage-dark hover:bg-sage-light focus:outline-none">
+                        <i data-lucide="menu" class="w-6 h-6"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Menú Móvil Desplegable -->
+        <div id="mobile-menu" class="hidden md:hidden bg-sand-light border-b border-sand-dark px-4 pt-2 pb-4 space-y-2">
+            <button onclick="navigateTo('inicio'); toggleMobileMenu()" class="block w-full text-left px-3 py-2.5 rounded-lg text-sm font-medium hover:bg-sage-light">
+                Inicio <span class="text-xs text-charcoal/50 ml-1">(index.html)</span>
+            </button>
+            <button onclick="navigateTo('instalaciones'); toggleMobileMenu()" class="block w-full text-left px-3 py-2.5 rounded-lg text-sm font-medium hover:bg-sage-light">
+                Instalaciones y Vídeo <span class="text-xs text-charcoal/50 ml-1">(instalaciones.html)</span>
+            </button>
+            <button onclick="navigateTo('sostenibilidad'); toggleMobileMenu()" class="block w-full text-left px-3 py-2.5 rounded-lg text-sm font-medium hover:bg-sage-light">
+                Sostenibilidad y Datos <span class="text-xs text-charcoal/50 ml-1">(sostenibilidad.html)</span>
+            </button>
+            <button onclick="navigateTo('contacto'); toggleMobileMenu()" class="block w-full text-left px-3 py-2.5 rounded-lg text-sm font-medium hover:bg-sage-light">
+                Contacto y Reservas <span class="text-xs text-charcoal/50 ml-1">(contacto.html)</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- CONTENEDOR PRINCIPAL DE VISTAS -->
+    <main class="flex-grow">
+
+        <!-- ========================================================= -->
+        <!-- PÁGINA 1: INICIO (index.html)                             -->
+        <!-- ========================================================= -->
+        <section id="page-inicio" class="page-section active">
+            <!-- Hero Section -->
+            <div class="relative h-[82vh] min-h-[540px] flex items-center justify-center overflow-hidden">
+                <img src="https://images.unsplash.com/photo-1582719508461-905c673771fd?auto=format&fit=crop&w=1920&q=80" 
+                     onerror="this.src='https://placehold.co/1920x1080/2D4739/F9F7F2?text=EcoHotel+Costa+de+la+Luz'"
+                     alt="EcoHotel Costa de la Luz rodeado de naturaleza" 
+                     class="absolute inset-0 w-full h-full object-cover object-center">
+                <div class="absolute inset-0 bg-gradient-to-b from-charcoal/50 via-charcoal/35 to-charcoal/65"></div>
+                
+                <div class="relative z-10 max-w-4xl mx-auto px-4 text-center text-sand-light">
+                    <span class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-sand-light/20 backdrop-blur-md text-xs uppercase tracking-widest font-medium mb-6 border border-sand-light/30">
+                        <i data-lucide="map-pin" class="w-3.5 h-3.5 text-terracotta"></i> Parque Natural de la Breña, Cádiz
+                    </span>
+                    <h1 class="text-4xl sm:text-5xl md:text-6xl font-bold leading-tight mb-6">
+                        Naturaleza, Calma y Sostenibilidad
+                    </h1>
+                    <p class="text-lg sm:text-xl text-sand-light/90 max-w-2xl mx-auto mb-9 font-light leading-relaxed">
+                        Un refugio ecológico frente al Atlántico donde el lujo se mide en silencio, arquitectura bioclimática y respeto absoluto por el entorno.
+                    </p>
+                    <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+                        <a href="#suites-section" class="w-full sm:w-auto px-8 py-3.5 rounded-full bg-terracotta hover:bg-terracotta-dark text-white font-medium transition-all shadow-lg">
+                            Explorar Eco-Suites
+                        </a>
+                        <button onclick="navigateTo('sostenibilidad')" class="w-full sm:w-auto px-8 py-3.5 rounded-full bg-sand-light/15 hover:bg-sand-light/25 backdrop-blur-md text-white border border-sand-light/40 font-medium transition-all">
+                            Ver Impacto Ambiental
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Sección: Nuestra Filosofía -->
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
+                <div class="text-center max-w-2xl mx-auto mb-16">
+                    <span class="text-terracotta text-xs font-bold uppercase tracking-widest">Nuestra Esencia</span>
+                    <h2 class="text-3xl sm:text-4xl font-bold text-sage-dark mt-2 mb-4">Hospitalidad Regenerativa</h2>
+                    <p class="text-charcoal/75">Cada detalle de nuestro hotel ha sido diseñado para reducir a cero nuestra huella ecológica mientras disfrutas del paraíso gaditano.</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <!-- Pilar 1 -->
+                    <div class="bg-white p-8 rounded-2xl shadow-sm border border-sand-dark/50 hover:shadow-md transition-shadow">
+                        <div class="w-12 h-12 rounded-xl bg-sage-light text-sage-dark flex items-center justify-center mb-6">
+                            <i data-lucide="sun" class="w-6 h-6"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-sage-dark mb-3">Energía 100% Solar</h3>
+                        <p class="text-charcoal/75 text-sm leading-relaxed">
+                            Nuestras pérgolas fotovoltaicas integradas generan el 100% de la electricidad que consumimos, almacenada en baterías limpias de última generación.
+                        </p>
+                    </div>
+
+                    <!-- Pilar 2 -->
+                    <div class="bg-white p-8 rounded-2xl shadow-sm border border-sand-dark/50 hover:shadow-md transition-shadow">
+                        <div class="w-12 h-12 rounded-xl bg-sage-light text-sage-dark flex items-center justify-center mb-6">
+                            <i data-lucide="home" class="w-6 h-6"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-sage-dark mb-3">Arquitectura Bioclimática</h3>
+                        <p class="text-charcoal/75 text-sm leading-relaxed">
+                            Construido con madera certificada, corcho natural y piedra de la zona, aprovechando la brisa atlántica para climatizar sin consumo excesivo.
+                        </p>
+                    </div>
+
+                    <!-- Pilar 3 -->
+                    <div class="bg-white p-8 rounded-2xl shadow-sm border border-sand-dark/50 hover:shadow-md transition-shadow">
+                        <div class="w-12 h-12 rounded-xl bg-sage-light text-sage-dark flex items-center justify-center mb-6">
+                            <i data-lucide="sprout" class="w-6 h-6"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-sage-dark mb-3">Gastronomía Km 0</h3>
+                        <p class="text-charcoal/75 text-sm leading-relaxed">
+                            Ingredientes cosechados cada mañana en nuestro huerto ecológico y pescado de almadraba sostenible de los puertos cercanos de Barbate y Conil.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Sección: Nuestras Eco-Suites -->
+            <div id="suites-section" class="bg-sage-light/60 py-20 border-t border-sand-dark/50">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="flex flex-col md:flex-row md:items-end justify-between mb-12">
+                        <div>
+                            <span class="text-terracotta text-xs font-bold uppercase tracking-widest">Alojamiento Consciente</span>
+                            <h2 class="text-3xl sm:text-4xl font-bold text-sage-dark mt-2">Nuestras Eco-Suites</h2>
+                        </div>
+                        <button onclick="navigateTo('instalaciones')" class="mt-4 md:mt-0 inline-flex items-center gap-2 text-sm font-semibold text-sage-dark hover:text-terracotta transition-colors">
+                            Ver galería e instalaciones completas <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                        <!-- Suite 1 -->
+                        <div class="bg-white rounded-2xl overflow-hidden shadow-sm border border-sand-dark/40 flex flex-col">
+                            <div class="relative h-60 overflow-hidden">
+                                <img src="https://images.unsplash.com/photo-1590490360182-c33d57733427?auto=format&fit=crop&w=800&q=80" 
+                                     onerror="this.src='https://placehold.co/800x600/E8EFEA/2D4739?text=Suite+Duna'"
+                                     alt="Suite Duna" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500">
+                                <span class="absolute top-4 left-4 bg-sand-light/95 backdrop-blur-sm text-sage-dark text-xs font-bold px-3 py-1 rounded-full">
+                                    45 m² · 2 Huéspedes
+                                </span>
+                            </div>
+                            <div class="p-6 flex-grow flex flex-col justify-between">
+                                <div>
+                                    <h3 class="text-xl font-bold text-sage-dark mb-2">Suite Duna</h3>
+                                    <p class="text-sm text-charcoal/75 mb-4">
+                                        Luminosa estancia con terraza privada orientada a las dunas de arena blanca, ropa de cama de algodón orgánico y ducha efecto lluvia.
+                                    </p>
+                                </div>
+                                <div class="pt-4 border-t border-sand flex items-center justify-between">
+                                    <div>
+                                        <span class="text-lg font-bold text-sage-dark">165€</span>
+                                        <span class="text-xs text-charcoal/60">/ noche</span>
+                                    </div>
+                                    <button onclick="selectSuiteAndBook('Suite Duna')" class="text-sm font-semibold text-terracotta hover:text-terracotta-dark flex items-center gap-1">
+                                        Reservar <i data-lucide="chevron-right" class="w-4 h-4"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Suite 2 -->
+                        <div class="bg-white rounded-2xl overflow-hidden shadow-sm border border-sand-dark/40 flex flex-col">
+                            <div class="relative h-60 overflow-hidden">
+                                <img src="https://images.unsplash.com/photo-1587061949409-02df41d5e562?auto=format&fit=crop&w=800&q=80" 
+                                     onerror="this.src='https://placehold.co/800x600/E8EFEA/2D4739?text=Villa+Pinar'"
+                                     alt="Villa Pinar" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500">
+                                <span class="absolute top-4 left-4 bg-sand-light/95 backdrop-blur-sm text-sage-dark text-xs font-bold px-3 py-1 rounded-full">
+                                    65 m² · Hasta 4 Huéspedes
+                                </span>
+                            </div>
+                            <div class="p-6 flex-grow flex flex-col justify-between">
+                                <div>
+                                    <h3 class="text-xl font-bold text-sage-dark mb-2">Villa Pinar</h3>
+                                    <p class="text-sm text-charcoal/75 mb-4">
+                                        Cabaña elevada de madera sostenible inmersa entre pinos piñoneros centenarios, con porche panorámico y bañera exterior de piedra.
+                                    </p>
+                                </div>
+                                <div class="pt-4 border-t border-sand flex items-center justify-between">
+                                    <div>
+                                        <span class="text-lg font-bold text-sage-dark">230€</span>
+                                        <span class="text-xs text-charcoal/60">/ noche</span>
+                                    </div>
+                                    <button onclick="selectSuiteAndBook('Villa Pinar')" class="text-sm font-semibold text-terracotta hover:text-terracotta-dark flex items-center gap-1">
+                                        Reservar <i data-lucide="chevron-right" class="w-4 h-4"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Suite 3 -->
+                        <div class="bg-white rounded-2xl overflow-hidden shadow-sm border border-sand-dark/40 flex flex-col">
+                            <div class="relative h-60 overflow-hidden">
+                                <img src="https://images.unsplash.com/photo-1602002418082-a4443e081dd1?auto=format&fit=crop&w=800&q=80" 
+                                     onerror="this.src='https://placehold.co/800x600/E8EFEA/2D4739?text=Refugio+del+Oceano'"
+                                     alt="Refugio del Océano" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500">
+                                <span class="absolute top-4 left-4 bg-terracotta text-white text-xs font-bold px-3 py-1 rounded-full">
+                                    80 m² · Vistas al Mar
+                                </span>
+                            </div>
+                            <div class="p-6 flex-grow flex flex-col justify-between">
+                                <div>
+                                    <h3 class="text-xl font-bold text-sage-dark mb-2">Refugio del Océano</h3>
+                                    <p class="text-sm text-charcoal/75 mb-4">
+                                        Nuestra suite insignia en primera línea natural con piscina privada biodepurada, solárium y telescopio para observar estrellas.
+                                    </p>
+                                </div>
+                                <div class="pt-4 border-t border-sand flex items-center justify-between">
+                                    <div>
+                                        <span class="text-lg font-bold text-sage-dark">310€</span>
+                                        <span class="text-xs text-charcoal/60">/ noche</span>
+                                    </div>
+                                    <button onclick="selectSuiteAndBook('Refugio del Océano')" class="text-sm font-semibold text-terracotta hover:text-terracotta-dark flex items-center gap-1">
+                                        Reservar <i data-lucide="chevron-right" class="w-4 h-4"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- PÁGINA 2: INSTALACIONES Y VÍDEO IA (instalaciones.html)   -->
+        <!-- ========================================================= -->
+        <section id="page-instalaciones" class="page-section">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
+                <!-- Cabecera de página -->
+                <div class="text-center max-w-3xl mx-auto mb-14">
+                    <span class="text-terracotta text-xs font-bold uppercase tracking-widest">Experiencia Inmersiva</span>
+                    <h1 class="text-3xl sm:text-5xl font-bold text-sage-dark mt-2 mb-4">Instalaciones y Entorno</h1>
+                    <p class="text-charcoal/75">
+                        Descubre cada rincón de nuestro eco-resort integrado armoniosamente en la costa gaditana. Explora nuestro recorrido virtual y galería fotográfica.
+                    </p>
+                </div>
+
+                <!-- Sección Vídeo Generado por IA -->
+                <div class="bg-white rounded-3xl p-6 sm:p-10 shadow-sm border border-sand-dark/60 mb-16">
+                    <div class="flex flex-col lg:flex-row gap-8 items-center">
+                        <div class="w-full lg:w-2/3">
+                            <div class="relative rounded-2xl overflow-hidden bg-charcoal aspect-video shadow-md">
+                                <!-- Vídeo de muestra de naturaleza/costa -->
+                                <video controls poster="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1200&q=80" class="w-full h-full object-cover">
+                                    <source src="https://assets.mixkit.co/videos/preview/mixkit-aerial-view-of-city-traffic-at-night-11-large.mp4" type="video/mp4">
+                                    Tu navegador no soporta la reproducción de vídeo HTML5.
+                                </video>
+                                <div class="absolute top-4 left-4 bg-sage-dark/90 backdrop-blur-md text-sand-light text-xs font-semibold px-3.5 py-1.5 rounded-full flex items-center gap-1.5 border border-sand-light/20 pointer-events-none">
+                                    <i data-lucide="sparkles" class="w-3.5 h-3.5 text-terracotta"></i> Vídeo promocional generado con IA
+                                </div>
+                            </div>
+                        </div>
+                        <div class="w-full lg:w-1/3 space-y-4">
+                            <span class="inline-block px-3 py-1 rounded-full bg-sage-light text-sage-dark text-xs font-bold">Tour Virtual IA</span>
+                            <h2 class="text-2xl sm:text-3xl font-bold text-sage-dark">Un amanecer en Costa de la Luz</h2>
+                            <p class="text-sm text-charcoal/80 leading-relaxed">
+                                Este vídeo conceptual ha sido creado mediante inteligencia artificial generativa (como Sora / Runway) para mostrar la integración paisajística de nuestras villas de madera entre los pinares y el océano Atlántico.
+                            </p>
+                            <div class="pt-2 space-y-2 text-xs text-charcoal/70">
+                                <div class="flex items-center gap-2">
+                                    <i data-lucide="check-circle-2" class="w-4 h-4 text-sage-dark"></i> Sin impacto acústico ni contaminación lumínica
+                                </div>
+                                <div class="flex items-center gap-2">
+                                    <i data-lucide="check-circle-2" class="w-4 h-4 text-sage-dark"></i> Acceso directo a senderos protegidos
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Galería Fotográfica -->
+                <div>
+                    <div class="flex items-center justify-between mb-8">
+                        <h2 class="text-2xl sm:text-3xl font-bold text-sage-dark">Galería de Espacios</h2>
+                        <span class="text-xs text-charcoal/60">Haz clic en cualquier imagen para ampliar</span>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                        <!-- Foto 1 -->
+                        <div onclick="openLightbox('https://images.unsplash.com/photo-1576013551627-0cc20b96c2a7?auto=format&fit=crop&w=1200&q=80', 'Piscina Natural Biodepurada sin cloro')" class="group relative rounded-2xl overflow-hidden aspect-[4/3] cursor-pointer shadow-sm">
+                            <img src="https://images.unsplash.com/photo-1576013551627-0cc20b96c2a7?auto=format&fit=crop&w=800&q=80" alt="Piscina Natural" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                            <div class="absolute inset-0 bg-gradient-to-t from-charcoal/80 via-transparent to-transparent opacity-90 flex items-end p-5">
+                                <div>
+                                    <h3 class="text-white font-bold text-lg">Piscina Natural</h3>
+                                    <p class="text-sand-light/80 text-xs">Filtración biológica con plantas acuáticas</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Foto 2 -->
+                        <div onclick="openLightbox('https://images.unsplash.com/photo-1592419044706-39796d40f98c?auto=format&fit=crop&w=1200&q=80', 'Huerto Ecológico de Autoconsumo')" class="group relative rounded-2xl overflow-hidden aspect-[4/3] cursor-pointer shadow-sm">
+                            <img src="https://images.unsplash.com/photo-1592419044706-39796d40f98c?auto=format&fit=crop&w=800&q=80" alt="Huerto Ecológico" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                            <div class="absolute inset-0 bg-gradient-to-t from-charcoal/80 via-transparent to-transparent opacity-90 flex items-end p-5">
+                                <div>
+                                    <h3 class="text-white font-bold text-lg">Huerto Ecológico</h3>
+                                    <p class="text-sand-light/80 text-xs">Cultivo regenerativo para nuestro restaurante</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Foto 3 -->
+                        <div onclick="openLightbox('https://images.unsplash.com/photo-1544161515-4ab6ce6db874?auto=format&fit=crop&w=1200&q=80', 'Spa de Madera y Talasoterapia')" class="group relative rounded-2xl overflow-hidden aspect-[4/3] cursor-pointer shadow-sm">
+                            <img src="https://images.unsplash.com/photo-1544161515-4ab6ce6db874?auto=format&fit=crop&w=800&q=80" alt="Spa Sostenible" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                            <div class="absolute inset-0 bg-gradient-to-t from-charcoal/80 via-transparent to-transparent opacity-90 flex items-end p-5">
+                                <div>
+                                    <h3 class="text-white font-bold text-lg">Spa & Bienestar</h3>
+                                    <p class="text-sand-light/80 text-xs">Tratamientos con algas y sales marinas de Cádiz</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Foto 4 -->
+                        <div onclick="openLightbox('https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1200&q=80', 'Restaurante Tierra y Mar Km 0')" class="group relative rounded-2xl overflow-hidden aspect-[4/3] cursor-pointer shadow-sm">
+                            <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=800&q=80" alt="Restaurante Km 0" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                            <div class="absolute inset-0 bg-gradient-to-t from-charcoal/80 via-transparent to-transparent opacity-90 flex items-end p-5">
+                                <div>
+                                    <h3 class="text-white font-bold text-lg">Restaurante Km 0</h3>
+                                    <p class="text-sand-light/80 text-xs">Gastronomía andaluza de temporada</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Foto 5 -->
+                        <div onclick="openLightbox('https://images.unsplash.com/photo-1448375240586-882707db888b?auto=format&fit=crop&w=1200&q=80', 'Senderos en el Parque Natural de la Breña')" class="group relative rounded-2xl overflow-hidden aspect-[4/3] cursor-pointer shadow-sm">
+                            <img src="https://images.unsplash.com/photo-1448375240586-882707db888b?auto=format&fit=crop&w=800&q=80" alt="Senderos en el Pinar" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                            <div class="absolute inset-0 bg-gradient-to-t from-charcoal/80 via-transparent to-transparent opacity-90 flex items-end p-5">
+                                <div>
+                                    <h3 class="text-white font-bold text-lg">Senderos en el Pinar</h3>
+                                    <p class="text-sand-light/80 text-xs">Rutas guiadas de senderismo y avistamiento</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Foto 6 -->
+                        <div onclick="openLightbox('https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1200&q=80', 'Acceso a Playas Vírgenes del Atlántico')" class="group relative rounded-2xl overflow-hidden aspect-[4/3] cursor-pointer shadow-sm">
+                            <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=800&q=80" alt="Playas Vírgenes" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                            <div class="absolute inset-0 bg-gradient-to-t from-charcoal/80 via-transparent to-transparent opacity-90 flex items-end p-5">
+                                <div>
+                                    <h3 class="text-white font-bold text-lg">Playas Vírgenes</h3>
+                                    <p class="text-sand-light/80 text-xs">A tan solo 5 minutos a pie por pasarela de madera</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- PÁGINA 3: SOSTENIBILIDAD Y GRÁFICAS (sostenibilidad.html) -->
+        <!-- ========================================================= -->
+        <section id="page-sostenibilidad" class="page-section">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
+                <!-- Cabecera -->
+                <div class="text-center max-w-3xl mx-auto mb-12">
+                    <span class="inline-flex items-center gap-1.5 text-terracotta text-xs font-bold uppercase tracking-widest">
+                        <i data-lucide="bar-chart-3" class="w-4 h-4"></i> Transparencia en Tiempo Real
+                    </span>
+                    <h1 class="text-3xl sm:text-5xl font-bold text-sage-dark mt-2 mb-4">Impacto y Sostenibilidad</h1>
+                    <p class="text-charcoal/75">
+                        Monitorizamos diariamente nuestros consumos. Estas gráficas están conectadas a nuestra hoja de cálculo de <strong>Google Spreadsheets</strong> y se actualizan automáticamente.
+                    </p>
+                </div>
+
+                <!-- SIMULADOR INTERACTIVO DE GOOGLE SHEETS (Para la demo) -->
+                <div class="bg-sage-dark text-sand-light rounded-2xl p-6 sm:p-8 mb-12 shadow-md">
+                    <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+                        <div class="space-y-1">
+                            <div class="flex items-center gap-2">
+                                <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse"></span>
+                                <span class="text-xs font-bold uppercase tracking-wider text-emerald-300">Conexión Google Sheets Activa</span>
+                            </div>
+                            <h3 class="text-xl font-bold">Simulador de Actualización de Datos</h3>
+                            <p class="text-xs text-sand-light/80 max-w-xl">
+                                Prueba a cambiar los datos como si editaras el documento de Google Drive para comprobar cómo las gráficas responden en tiempo real:
+                            </p>
+                        </div>
+
+                        <div class="flex flex-wrap items-center gap-3">
+                            <button onclick="simulateSheetsUpdate('verano')" class="px-4 py-2.5 rounded-xl bg-sand-light/15 hover:bg-sand-light/25 text-xs font-semibold border border-sand-light/20 transition-all">
+                                Cargar Datos Temporada Alta
+                            </button>
+                            <button onclick="simulateSheetsUpdate('invierno')" class="px-4 py-2.5 rounded-xl bg-sand-light/15 hover:bg-sand-light/25 text-xs font-semibold border border-sand-light/20 transition-all">
+                                Cargar Datos Temporada Baja
+                            </button>
+                            <button onclick="simulateSheetsUpdate('random')" class="px-4 py-2.5 rounded-xl bg-terracotta hover:bg-terracotta-dark text-white text-xs font-semibold shadow transition-all flex items-center gap-1.5">
+                                <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i> Simular Cambio en Sheet
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- KPIs Rápidos -->
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-6 mb-10">
+                    <div class="bg-white p-6 rounded-2xl border border-sand-dark/50 shadow-sm">
+                        <span class="text-xs font-semibold text-charcoal/60 uppercase">Autosuficiencia Solar Media</span>
+                        <div class="text-3xl font-bold text-sage-dark mt-1" id="kpi-solar">94.5%</div>
+                        <span class="text-xs text-emerald-600 font-medium mt-1 inline-block">↑ +4.2% respecto al año pasado</span>
+                    </div>
+                    <div class="bg-white p-6 rounded-2xl border border-sand-dark/50 shadow-sm">
+                        <span class="text-xs font-semibold text-charcoal/60 uppercase">Ahorro de Agua / Huésped</span>
+                        <div class="text-3xl font-bold text-sage-dark mt-1" id="kpi-agua">142 Litros</div>
+                        <span class="text-xs text-emerald-600 font-medium mt-1 inline-block">Sistema de aguas grises recicladas</span>
+                    </div>
+                    <div class="bg-white p-6 rounded-2xl border border-sand-dark/50 shadow-sm">
+                        <span class="text-xs font-semibold text-charcoal/60 uppercase">Residuos Reciclados / Compost</span>
+                        <div class="text-3xl font-bold text-sage-dark mt-1" id="kpi-residuos">96.0%</div>
+                        <span class="text-xs text-emerald-600 font-medium mt-1 inline-block">Certificación Zero-Waste</span>
+                    </div>
+                </div>
+
+                <!-- GRÁFICAS CHART.JS -->
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-8">
+                    <!-- Gráfica 1: Energía -->
+                    <div class="bg-white p-6 sm:p-8 rounded-2xl border border-sand-dark/50 shadow-sm">
+                        <h3 class="text-lg font-bold text-sage-dark mb-1">Generación Energética Mensual (%)</h3>
+                        <p class="text-xs text-charcoal/60 mb-6">Comparativa entre energía solar propia y red eléctrica externa (Fuente: Google Sheets)</p>
+                        <div class="relative h-72 w-full">
+                            <canvas id="energyChart"></canvas>
+                        </div>
+                    </div>
+
+                    <!-- Gráfica 2: Ahorro de Agua -->
+                    <div class="bg-white p-6 sm:p-8 rounded-2xl border border-sand-dark/50 shadow-sm">
+                        <h3 class="text-lg font-bold text-sage-dark mb-1">Consumo de Agua por Huésped (Litros/día)</h3>
+                        <p class="text-xs text-charcoal/60 mb-6">EcoHotel Costa de la Luz frente a un hotel convencional de 4 estrellas</p>
+                        <div class="relative h-72 w-full">
+                            <canvas id="waterChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Gráfica 3: Residuos -->
+                <div class="bg-white p-6 sm:p-8 rounded-2xl border border-sand-dark/50 shadow-sm">
+                    <div class="flex flex-col md:flex-row items-center gap-8">
+                        <div class="w-full md:w-1/2">
+                            <h3 class="text-xl font-bold text-sage-dark mb-2">Gestión Circular de Residuos</h3>
+                            <p class="text-sm text-charcoal/75 leading-relaxed mb-4">
+                                Todos los restos orgánicos de nuestro restaurante Km 0 se transforman en compost para fertilizar nuestro huerto ecológico, cerrando el ciclo de nutrientes sin químicos.
+                            </p>
+                            <ul class="space-y-2 text-sm text-charcoal/80">
+                                <li class="flex items-center gap-2"><span class="w-3 h-3 rounded-full bg-[#2D4739]"></span> Compostaje Orgánico (58%)</li>
+                                <li class="flex items-center gap-2"><span class="w-3 h-3 rounded-full bg-[#C87D55]"></span> Vidrio, Papel y Envases Reciclados (38%)</li>
+                                <li class="flex items-center gap-2"><span class="w-3 h-3 rounded-full bg-[#D1D5DB]"></span> Fracción Resto no reciclable (4%)</li>
+                            </ul>
+                        </div>
+                        <div class="w-full md:w-1/2 h-64 flex justify-center">
+                            <canvas id="wasteChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- PÁGINA 4: CONTACTO Y RESERVAS (contacto.html)             -->
+        <!-- ========================================================= -->
+        <section id="page-contacto" class="page-section">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
+                <div class="text-center max-w-2xl mx-auto mb-14">
+                    <span class="text-terracotta text-xs font-bold uppercase tracking-widest">Planifica tu Escapada</span>
+                    <h1 class="text-3xl sm:text-5xl font-bold text-sage-dark mt-2 mb-4">Contacto y Reservas</h1>
+                    <p class="text-charcoal/75">
+                        ¿Tienes dudas sobre nuestras prácticas sostenibles o deseas consultar disponibilidad? Escríbenos y te responderemos por correo electrónico en menos de 24 horas.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-10">
+                    <!-- Formulario de Contacto (7 columnas) -->
+                    <div class="lg:col-span-7 bg-white p-8 sm:p-10 rounded-3xl shadow-sm border border-sand-dark/60">
+                        <h2 class="text-2xl font-bold text-sage-dark mb-6">Envíanos tu Consulta</h2>
+                        
+                        <form id="contact-form" onsubmit="handleFormSubmit(event)" class="space-y-5">
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                                <div>
+                                    <label for="nombre" class="block text-xs font-bold uppercase tracking-wider text-charcoal/70 mb-2">Nombre Completo *</label>
+                                    <input type="text" id="nombre" required placeholder="Ej. Laura García" 
+                                           class="w-full px-4 py-3 rounded-xl bg-sand-light border border-sand-dark focus:border-sage-dark focus:outline-none text-sm">
+                                </div>
+                                <div>
+                                    <label for="email" class="block text-xs font-bold uppercase tracking-wider text-charcoal/70 mb-2">Correo Electrónico *</label>
+                                    <input type="email" id="email" required placeholder="laura@ejemplo.com" 
+                                           class="w-full px-4 py-3 rounded-xl bg-sand-light border border-sand-dark focus:border-sage-dark focus:outline-none text-sm">
+                                </div>
+                            </div>
+
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                                <div>
+                                    <label for="fecha" class="block text-xs font-bold uppercase tracking-wider text-charcoal/70 mb-2">Fecha Estimada de Llegada</label>
+                                    <input type="date" id="fecha" 
+                                           class="w-full px-4 py-3 rounded-xl bg-sand-light border border-sand-dark focus:border-sage-dark focus:outline-none text-sm">
+                                </div>
+                                <div>
+                                    <label for="suite-select" class="block text-xs font-bold uppercase tracking-wider text-charcoal/70 mb-2">Eco-Suite de Interés</label>
+                                    <select id="suite-select" class="w-full px-4 py-3 rounded-xl bg-sand-light border border-sand-dark focus:border-sage-dark focus:outline-none text-sm">
+                                        <option value="Suite Duna">Suite Duna (165€/noche)</option>
+                                        <option value="Villa Pinar">Villa Pinar (230€/noche)</option>
+                                        <option value="Refugio del Océano">Refugio del Océano (310€/noche)</option>
+                                        <option value="Consulta General">Solo información general</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div>
+                                <label for="mensaje" class="block text-xs font-bold uppercase tracking-wider text-charcoal/70 mb-2">Mensaje o Peticiones Especiales *</label>
+                                <textarea id="mensaje" rows="4" required placeholder="Cuéntanos qué necesitas para tu estancia..." 
+                                          class="w-full px-4 py-3 rounded-xl bg-sand-light border border-sand-dark focus:border-sage-dark focus:outline-none text-sm"></textarea>
+                            </div>
+
+                            <button type="submit" class="w-full py-3.5 px-6 rounded-xl bg-sage-dark hover:bg-sage-medium text-white font-semibold text-sm transition-all shadow-sm flex items-center justify-center gap-2">
+                                <i data-lucide="send" class="w-4 h-4"></i> Enviar Solicitud por Correo
+                            </button>
+                        </form>
+
+                        <!-- Mensaje de confirmación oculto por defecto -->
+                        <div id="form-success" class="hidden mt-6 p-5 rounded-2xl bg-sage-light border border-sage-dark/20 text-sage-dark">
+                            <div class="flex items-start gap-3">
+                                <i data-lucide="check-circle" class="w-6 h-6 text-sage-dark shrink-0 mt-0.5"></i>
+                                <div>
+                                    <h4 class="font-bold text-base">¡Solicitud enviada con éxito!</h4>
+                                    <p class="text-xs mt-1 leading-relaxed text-charcoal/80">
+                                        Gracias por contactar con <strong>EcoHotel Costa de la Luz</strong>. Hemos recibido tu mensaje y nos pondremos en contacto contigo a la mayor brevedad.
+                                        <br><span class="italic text-terracotta-dark mt-1 block">(Nota técnica: En la versión final en GitHub Pages este formulario enviará el email real mediante Formspree/Web3Forms).</span>
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Información de Ubicación y Mapa (5 columnas) -->
+                    <div class="lg:col-span-5 space-y-6">
+                        <div class="bg-sage-dark text-sand-light p-8 rounded-3xl shadow-sm space-y-6">
+                            <h3 class="text-2xl font-bold">Dónde Estamos</h3>
+                            <p class="text-sm text-sand-light/80 leading-relaxed">
+                                Situados en un enclave privilegiado entre Los Caños de Meca y Vejer de la Frontera, rodeados de naturaleza protegida.
+                            </p>
+
+                            <div class="space-y-4 text-sm">
+                                <div class="flex items-start gap-3">
+                                    <i data-lucide="map-pin" class="w-5 h-5 text-terracotta shrink-0 mt-0.5"></i>
+                                    <span>Sendero del Pinar s/n, Parque Natural de la Breña, 11159 Barbate, Cádiz, España</span>
+                                </div>
+                                <div class="flex items-center gap-3">
+                                    <i data-lucide="phone" class="w-5 h-5 text-terracotta shrink-0"></i>
+                                    <span>+34 956 00 12 34</span>
+                                </div>
+                                <div class="flex items-center gap-3">
+                                    <i data-lucide="mail" class="w-5 h-5 text-terracotta shrink-0"></i>
+                                    <span>reservas@ecohotelcostadelaluz.es</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Mapa Estilizado -->
+                        <div class="bg-white p-4 rounded-3xl border border-sand-dark/60 shadow-sm">
+                            <div class="relative h-56 rounded-2xl overflow-hidden bg-sage-light flex items-center justify-center">
+                                <img src="https://images.unsplash.com/photo-1524661135-423995f22d0b?auto=format&fit=crop&w=800&q=80" 
+                                     alt="Mapa de la costa de Cádiz" class="w-full h-full object-cover opacity-75">
+                                <div class="absolute inset-0 bg-sage-dark/20"></div>
+                                <div class="relative z-10 bg-white/95 backdrop-blur-sm px-4 py-2.5 rounded-full shadow-md flex items-center gap-2 text-xs font-bold text-sage-dark">
+                                    <span class="w-2.5 h-2.5 rounded-full bg-terracotta animate-ping"></span>
+                                    Costa de la Luz · Cádiz
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="bg-charcoal text-sand-light/80 py-12 border-t border-charcoal">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row justify-between items-center gap-6">
+                <div class="flex items-center space-x-2.5">
+                    <div class="w-8 h-8 rounded-full bg-sage-dark flex items-center justify-center text-sand-light">
+                        <i data-lucide="leaf" class="w-4 h-4"></i>
+                    </div>
+                    <span class="font-serif text-lg font-bold text-white">EcoHotel Costa de la Luz</span>
+                </div>
+                
+                <div class="flex flex-wrap justify-center gap-6 text-xs">
+                    <button onclick="navigateTo('inicio')" class="hover:text-white transition-colors">Inicio</button>
+                    <button onclick="navigateTo('instalaciones')" class="hover:text-white transition-colors">Instalaciones</button>
+                    <button onclick="navigateTo('sostenibilidad')" class="hover:text-white transition-colors">Sostenibilidad</button>
+                    <button onclick="navigateTo('contacto')" class="hover:text-white transition-colors">Contacto</button>
+                </div>
+
+                <p class="text-xs text-sand-light/50">
+                    © 2026 EcoHotel Costa de la Luz · Proyecto Web Sostenible
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- LIGHTBOX MODAL PARA GALERÍA -->
+    <div id="lightbox" onclick="closeLightbox()" class="fixed inset-0 z-50 hidden bg-charcoal/90 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="relative max-w-4xl w-full" onclick="event.stopPropagation()">
+            <button onclick="closeLightbox()" class="absolute -top-10 right-0 text-white hover:text-terracotta flex items-center gap-1 text-sm font-medium">
+                Cerrar <i data-lucide="x" class="w-5 h-5"></i>
+            </button>
+            <img id="lightbox-img" src="" alt="Vista ampliada" class="w-full max-h-[80vh] object-contain rounded-2xl shadow-2xl">
+            <p id="lightbox-caption" class="text-center text-sand-light text-sm mt-3 font-medium"></p>
+        </div>
+    </div>
+
+    <!-- BANNER INFORMATIVO DEL PROYECTO (Richiudibile) -->
+    <div id="project-banner" class="fixed bottom-4 right-4 left-4 sm:left-auto sm:max-w-md z-40 bg-charcoal/95 backdrop-blur-md text-sand-light p-4 rounded-2xl shadow-xl border border-sand-light/15 flex items-start justify-between gap-3">
+        <div class="flex items-start gap-2.5">
+            <i data-lucide="info" class="w-5 h-5 text-terracotta shrink-0 mt-0.5"></i>
+            <p class="text-xs leading-relaxed">
+                <strong class="text-white">Vista previa interactiva del proyecto</strong> — Lista para dividir en 4 archivos HTML (<code class="text-terracotta">index.html</code>, <code class="text-terracotta">instalaciones.html</code>, <code class="text-terracotta">sostenibilidad.html</code>, <code class="text-terracotta">contacto.html</code>) para GitHub Pages.
+            </p>
+        </div>
+        <button onclick="document.getElementById('project-banner').style.display='none'" class="text-sand-light/60 hover:text-white p-1">
+            <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+    </div>
+
+    <!-- SCRIPTS DE INTERACTIVIDAD Y GRÁFICAS -->
+    <script>
+        // Inicializar iconos Lucide
+        lucide.createIcons();
+
+        // Navegación SPA simulando las 4 páginas
+        function navigateTo(pageId) {
+            // Ocultar todas las secciones
+            document.querySelectorAll('.page-section').forEach(sec => {
+                sec.classList.remove('active');
+            });
+            // Mostrar la seleccionada
+            const target = document.getElementById('page-' + pageId);
+            if (target) {
+                target.classList.add('active');
+            }
+
+            // Actualizar estado activo en navbar
+            document.querySelectorAll('.nav-link').forEach(link => {
+                link.classList.remove('active');
+            });
+            const activeNav = document.getElementById('nav-' + pageId);
+            if (activeNav) {
+                activeNav.classList.add('active');
+            }
+
+            // Scroll suave arriba
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('hidden');
+        }
+
+        // Seleccionar suite desde Inicio y saltar a Contacto
+        function selectSuiteAndBook(suiteName) {
+            navigateTo('contacto');
+            const select = document.getElementById('suite-select');
+            if (select) {
+                select.value = suiteName;
+            }
+        }
+
+        // Lightbox Galería
+        function openLightbox(imgSrc, caption) {
+            document.getElementById('lightbox-img').src = imgSrc;
+            document.getElementById('lightbox-caption').textContent = caption;
+            document.getElementById('lightbox').classList.remove('hidden');
+        }
+
+        function closeLightbox() {
+            document.getElementById('lightbox').classList.add('hidden');
+        }
+
+        // Manejo del Formulario de Contacto
+        function handleFormSubmit(e) {
+            e.preventDefault();
+            const successBox = document.getElementById('form-success');
+            successBox.classList.remove('hidden');
+            e.target.reset();
+        }
+
+        // ==========================================
+        // CONFIGURACIÓN DE GRÁFICAS (CHART.JS)
+        // ==========================================
+        let energyChart, waterChart, wasteChart;
+
+        function initCharts() {
+            // 1. Gráfica de Energía (Barras Apiladas)
+            const ctxEnergy = document.getElementById('energyChart').getContext('2d');
+            energyChart = new Chart(ctxEnergy, {
+                type: 'bar',
+                data: {
+                    labels: ['Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo', 'Junio'],
+                    datasets: [
+                        {
+                            label: 'Energía Solar Propia (%)',
+                            data: [82, 86, 91, 95, 98, 100],
+                            backgroundColor: '#2D4739',
+                            borderRadius: 6
+                        },
+                        {
+                            label: 'Red Eléctrica Verde (%)',
+                            data: [18, 14, 9, 5, 2, 0],
+                            backgroundColor: '#C87D55',
+                            borderRadius: 6
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        x: { stacked: true, grid: { display: false } },
+                        y: { stacked: true, max: 100, ticks: { callback: v => v + '%' } }
+                    },
+                    plugins: {
+                        legend: { position: 'bottom' }
+                    }
+                }
+            });
+
+            // 2. Gráfica de Ahorro de Agua
+            const ctxWater = document.getElementById('waterChart').getContext('2d');
+            waterChart = new Chart(ctxWater, {
+                type: 'bar',
+                data: {
+                    labels: ['Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo', 'Junio'],
+                    datasets: [
+                        {
+                            label: 'EcoHotel Costa de la Luz (L/día)',
+                            data: [110, 112, 115, 118, 122, 125],
+                            backgroundColor: '#4A6B58',
+                            borderRadius: 6
+                        },
+                        {
+                            label: 'Hotel Convencional (L/día)',
+                            data: [255, 258, 260, 265, 275, 290],
+                            backgroundColor: '#DDD7C8',
+                            borderRadius: 6
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        x: { grid: { display: false } },
+                        y: { beginAtZero: true }
+                    },
+                    plugins: {
+                        legend: { position: 'bottom' }
+                    }
+                }
+            });
+
+            // 3. Gráfica Doughnut de Residuos
+            const ctxWaste = document.getElementById('wasteChart').getContext('2d');
+            wasteChart = new Chart(ctxWaste, {
+                type: 'doughnut',
+                data: {
+                    labels: ['Compostaje Orgánico', 'Reciclaje Selectivo', 'Fracción Resto'],
+                    datasets: [{
+                        data: [58, 38, 4],
+                        backgroundColor: ['#2D4739', '#C87D55', '#D1D5DB'],
+                        borderWidth: 0
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    cutout: '68%',
+                    plugins: {
+                        legend: { display: false }
+                    }
+                }
+            });
+        }
+
+        // Simular actualización en tiempo real desde Google Sheets
+        function simulateSheetsUpdate(mode) {
+            let solarData, waterEcoData, wasteData, kpiSolar, kpiAgua, kpiResiduos;
+
+            if (mode === 'verano') {
+                solarData = [96, 98, 100, 100, 100, 100];
+                waterEcoData = [120, 122, 125, 128, 130, 132];
+                wasteData = [62, 35, 3];
+                kpiSolar = '99.0%';
+                kpiAgua = '158 Litros';
+                kpiResiduos = '97.0%';
+            } else if (mode === 'invierno') {
+                solarData = [78, 80, 84, 88, 90, 92];
+                waterEcoData = [105, 108, 110, 112, 114, 115];
+                wasteData = [54, 41, 5];
+                kpiSolar = '85.3%';
+                kpiAgua = '135 Litros';
+                kpiResiduos = '95.0%';
+            } else {
+                // Aleatorio simulando edición rápida en hoja de cálculo
+                solarData = Array.from({length: 6}, () => Math.floor(Math.random() * 18) + 82);
+                waterEcoData = Array.from({length: 6}, () => Math.floor(Math.random() * 25) + 105);
+                const comp = Math.floor(Math.random() * 10) + 55;
+                const rec = 97 - comp;
+                wasteData = [comp, rec, 3];
+                kpiSolar = (solarData.reduce((a, b) => a + b, 0) / 6).toFixed(1) + '%';
+                kpiAgua = (140 + Math.floor(Math.random() * 20)) + ' Litros';
+                kpiResiduos = '97.0%';
+            }
+
+            // Actualizar datasets y animar
+            energyChart.data.datasets[0].data = solarData;
+            energyChart.data.datasets[1].data = solarData.map(v => 100 - v);
+            energyChart.update();
+
+            waterChart.data.datasets[0].data = waterEcoData;
+            waterChart.update();
+
+            wasteChart.data.datasets[0].data = wasteData;
+            wasteChart.update();
+
+            // Actualizar KPIs superiores
+            document.getElementById('kpi-solar').textContent = kpiSolar;
+            document.getElementById('kpi-agua').textContent = kpiAgua;
+            document.getElementById('kpi-residuos').textContent = kpiResiduos;
+        }
+
+        // Arrancar gráficas al cargar la ventana
+        window.addEventListener('DOMContentLoaded', initCharts);
+    </script>
+</body>
+</html>
