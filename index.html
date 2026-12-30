@@ -107,16 +107,16 @@
                 <!-- Menú Desktop -->
                 <nav class="hidden md:flex items-center space-x-8">
                     <button onclick="navigateTo('inicio')" id="nav-inicio" class="nav-link active text-sm font-medium text-charcoal/80 hover:text-sage-dark transition-colors py-1">
-                        Inicio <span class="text-[10px] text-charcoal/40 font-normal block">index.html</span>
+                        Inicio
                     </button>
                     <button onclick="navigateTo('instalaciones')" id="nav-instalaciones" class="nav-link text-sm font-medium text-charcoal/80 hover:text-sage-dark transition-colors py-1">
-                        Instalaciones y Vídeo <span class="text-[10px] text-charcoal/40 font-normal block">instalaciones.html</span>
+                        Instalaciones y Vídeo
                     </button>
                     <button onclick="navigateTo('sostenibilidad')" id="nav-sostenibilidad" class="nav-link text-sm font-medium text-charcoal/80 hover:text-sage-dark transition-colors py-1">
-                        Sostenibilidad <span class="text-[10px] text-charcoal/40 font-normal block">sostenibilidad.html</span>
+                        Sostenibilidad
                     </button>
                     <button onclick="navigateTo('contacto')" id="nav-contacto" class="nav-link text-sm font-medium text-charcoal/80 hover:text-sage-dark transition-colors py-1">
-                        Contacto <span class="text-[10px] text-charcoal/40 font-normal block">contacto.html</span>
+                        Contacto
                     </button>
                 </nav>
 
@@ -139,16 +139,16 @@
         <!-- Menú Móvil Desplegable -->
         <div id="mobile-menu" class="hidden md:hidden bg-sand-light border-b border-sand-dark px-4 pt-2 pb-4 space-y-2">
             <button onclick="navigateTo('inicio'); toggleMobileMenu()" class="block w-full text-left px-3 py-2.5 rounded-lg text-sm font-medium hover:bg-sage-light">
-                Inicio <span class="text-xs text-charcoal/50 ml-1">(index.html)</span>
+                Inicio
             </button>
             <button onclick="navigateTo('instalaciones'); toggleMobileMenu()" class="block w-full text-left px-3 py-2.5 rounded-lg text-sm font-medium hover:bg-sage-light">
-                Instalaciones y Vídeo <span class="text-xs text-charcoal/50 ml-1">(instalaciones.html)</span>
+                Instalaciones y Vídeo
             </button>
             <button onclick="navigateTo('sostenibilidad'); toggleMobileMenu()" class="block w-full text-left px-3 py-2.5 rounded-lg text-sm font-medium hover:bg-sage-light">
-                Sostenibilidad y Datos <span class="text-xs text-charcoal/50 ml-1">(sostenibilidad.html)</span>
+                Sostenibilidad y Datos
             </button>
             <button onclick="navigateTo('contacto'); toggleMobileMenu()" class="block w-full text-left px-3 py-2.5 rounded-lg text-sm font-medium hover:bg-sage-light">
-                Contacto y Reservas <span class="text-xs text-charcoal/50 ml-1">(contacto.html)</span>
+                Contacto y Reservas
             </button>
         </div>
     </header>
@@ -200,8 +200,10 @@
                 <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
                     <!-- Pilar 1 -->
                     <div class="bg-white p-8 rounded-2xl shadow-sm border border-sand-dark/50 hover:shadow-md transition-shadow">
-                        <div class="w-12 h-12 rounded-xl bg-sage-light text-sage-dark flex items-center justify-center mb-6">
-                            <i data-lucide="sun" class="w-6 h-6"></i>
+                        <div class="h-44 rounded-xl overflow-hidden mb-6">
+                            <img src="https://images.unsplash.com/photo-1508514177221-188b1cf16e9d?auto=format&fit=crop&w=800&q=80"
+                                 alt="Paneles solares"
+                                 class="w-full h-full object-cover">
                         </div>
                         <h3 class="text-xl font-bold text-sage-dark mb-3">Energía 100% Solar</h3>
                         <p class="text-charcoal/75 text-sm leading-relaxed">
@@ -211,8 +213,10 @@
 
                     <!-- Pilar 2 -->
                     <div class="bg-white p-8 rounded-2xl shadow-sm border border-sand-dark/50 hover:shadow-md transition-shadow">
-                        <div class="w-12 h-12 rounded-xl bg-sage-light text-sage-dark flex items-center justify-center mb-6">
-                            <i data-lucide="home" class="w-6 h-6"></i>
+                        <div class="h-44 rounded-xl overflow-hidden mb-6">
+                            <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=800&q=80"
+                                 alt="Arquitectura bioclimática"
+                                 class="w-full h-full object-cover">
                         </div>
                         <h3 class="text-xl font-bold text-sage-dark mb-3">Arquitectura Bioclimática</h3>
                         <p class="text-charcoal/75 text-sm leading-relaxed">
@@ -222,8 +226,10 @@
 
                     <!-- Pilar 3 -->
                     <div class="bg-white p-8 rounded-2xl shadow-sm border border-sand-dark/50 hover:shadow-md transition-shadow">
-                        <div class="w-12 h-12 rounded-xl bg-sage-light text-sage-dark flex items-center justify-center mb-6">
-                            <i data-lucide="sprout" class="w-6 h-6"></i>
+                        <div class="h-44 rounded-xl overflow-hidden mb-6">
+                            <img src="https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=800&q=80"
+                                 alt="Productos locales y gastronomía Km 0"
+                                 class="w-full h-full object-cover">
                         </div>
                         <h3 class="text-xl font-bold text-sage-dark mb-3">Gastronomía Km 0</h3>
                         <p class="text-charcoal/75 text-sm leading-relaxed">
@@ -357,21 +363,20 @@
                     <div class="flex flex-col lg:flex-row gap-8 items-center">
                         <div class="w-full lg:w-2/3">
                             <div class="relative rounded-2xl overflow-hidden bg-charcoal aspect-video shadow-md">
-                                <!-- Vídeo de muestra de naturaleza/costa -->
-                                <video controls poster="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1200&q=80" class="w-full h-full object-cover">
-                                    <source src="https://assets.mixkit.co/videos/preview/mixkit-aerial-view-of-city-traffic-at-night-11-large.mp4" type="video/mp4">
+                                <video controls preload="metadata" playsinline class="w-full h-full object-cover">
+                                    <source src="https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4" type="video/mp4">
                                     Tu navegador no soporta la reproducción de vídeo HTML5.
                                 </video>
                                 <div class="absolute top-4 left-4 bg-sage-dark/90 backdrop-blur-md text-sand-light text-xs font-semibold px-3.5 py-1.5 rounded-full flex items-center gap-1.5 border border-sand-light/20 pointer-events-none">
-                                    <i data-lucide="sparkles" class="w-3.5 h-3.5 text-terracotta"></i> Vídeo promocional generado con IA
+                                    <i data-lucide="sparkles" class="w-3.5 h-3.5 text-terracotta"></i> Vídeo de naturaleza
                                 </div>
                             </div>
                         </div>
                         <div class="w-full lg:w-1/3 space-y-4">
-                            <span class="inline-block px-3 py-1 rounded-full bg-sage-light text-sage-dark text-xs font-bold">Tour Virtual IA</span>
-                            <h2 class="text-2xl sm:text-3xl font-bold text-sage-dark">Un amanecer en Costa de la Luz</h2>
+                            <span class="inline-block px-3 py-1 rounded-full bg-sage-light text-sage-dark text-xs font-bold">Vídeo ilustrativo</span>
+                            <h2 class="text-2xl sm:text-3xl font-bold text-sage-dark">Naturaleza en movimiento</h2>
                             <p class="text-sm text-charcoal/80 leading-relaxed">
-                                Este vídeo conceptual ha sido creado mediante inteligencia artificial generativa (como Sora / Runway) para mostrar la integración paisajística de nuestras villas de madera entre los pinares y el océano Atlántico.
+                                Una breve escena natural acompaña este recorrido virtual por nuestro entorno. El vídeo es ilustrativo y no muestra las instalaciones reales del EcoHotel.
                             </p>
                             <div class="pt-2 space-y-2 text-xs text-charcoal/70">
                                 <div class="flex items-center gap-2">
@@ -728,7 +733,7 @@
         <div class="flex items-start gap-2.5">
             <i data-lucide="info" class="w-5 h-5 text-terracotta shrink-0 mt-0.5"></i>
             <p class="text-xs leading-relaxed">
-                <strong class="text-white">Vista previa interactiva del proyecto</strong> — Lista para dividir en 4 archivos HTML (<code class="text-terracotta">index.html</code>, <code class="text-terracotta">instalaciones.html</code>, <code class="text-terracotta">sostenibilidad.html</code>, <code class="text-terracotta">contacto.html</code>) para GitHub Pages.
+                <strong class="text-white">Vista previa interactiva del proyecto</strong> — Preparada para publicarse en GitHub Pages.
             </p>
         </div>
         <button onclick="document.getElementById('project-banner').style.display='none'" class="text-sand-light/60 hover:text-white p-1">
